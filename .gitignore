@@ -19,3 +19,6 @@ src/generated/
 *.pem
 npm-debug.log*
 .mail/
+
+.vercel
+.env*
