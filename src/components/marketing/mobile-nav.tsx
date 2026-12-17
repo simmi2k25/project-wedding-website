@@ -41,6 +41,13 @@ export function MobileNav() {
         >
           Create invitation
         </Link>
+        <Link
+          href="/login"
+          onClick={close}
+          className={buttonVariants({ variant: "outline", size: "xl", className: "mt-3 w-full" })}
+        >
+          Sign in
+        </Link>
       </SheetContent>
     </Sheet>
   );

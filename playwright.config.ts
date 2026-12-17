@@ -24,5 +24,12 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    stdout: process.env.E2E_SERVER_LOG ? "pipe" : "ignore",
+    // Process env beats .env.local, so the test server knows its own origin.
+    env: {
+      BETTER_AUTH_URL: `http://localhost:${PORT}`,
+      NEXT_PUBLIC_APP_URL: `http://localhost:${PORT}`,
+      EMAIL_TRANSPORT: "file",
+    },
   },
 });

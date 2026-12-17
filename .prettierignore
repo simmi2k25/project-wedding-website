@@ -4,3 +4,5 @@ package-lock.json
 src/components/ui
 playwright-report
 test-results
+src/generated
+.mail

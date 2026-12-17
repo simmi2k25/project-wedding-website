@@ -25,6 +25,16 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Link
+            href="/login"
+            className={buttonVariants({
+              variant: "ghost",
+              size: "xl",
+              className: "hidden md:inline-flex",
+            })}
+          >
+            Sign in
+          </Link>
+          <Link
             href="/explore"
             className={buttonVariants({ size: "xl", className: "hidden md:inline-flex" })}
           >

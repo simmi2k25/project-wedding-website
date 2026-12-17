@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Light-only brand: dark: styles apply only under an explicit .dark class, never from the OS setting. */
+@custom-variant dark (&:is(.dark *));
+
 /* =====================================================================
    Vow & Venue brand tokens (synopsis ch. 6, contrast-checked 17 Dec 2026)
    Text-safe pairs on ivory: charcoal 12.2, rose-ink 5.65, muted 4.78.
@@ -17,7 +20,8 @@
   --vv-charcoal: #34312f;
   --vv-blush: #ead4d0;
   --vv-muted: #756d68; /* only on ivory/white; fails on cream */
-  --vv-border: #e5ded6;
+  --vv-border: #e5ded6; /* decorative dividers only */
+  --vv-input-border: #948a83; /* form controls: 3.37 on white, 3.18 on ivory (WCAG 1.4.11) */
   --vv-white: #ffffff;
 
   /* shadcn semantic mapping */
@@ -37,7 +41,7 @@
   --accent-foreground: var(--vv-charcoal);
   --destructive: #b42318;
   --border: var(--vv-border);
-  --input: var(--vv-border);
+  --input: var(--vv-input-border);
   --ring: var(--vv-rose-dark);
   --radius: 0.625rem; /* 10px controls; cards use rounded-2xl = 16px */
   --content-max: 1200px;

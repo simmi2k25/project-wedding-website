@@ -52,7 +52,7 @@ Rules:
 | Payments           | Razorpay (`razorpay` SDK)            | 2.9.8          | Test mode only until launch.                                                                                                                                           |
 | Media              | Cloudinary                           | 2.12.0         | Signed direct uploads.                                                                                                                                                 |
 | Email              | Resend (+ React Email)               | 6.48.0         | —                                                                                                                                                                      |
-| Rate limit         | Upstash Redis + `@upstash/ratelimit` | —              | Added (D-09).                                                                                                                                                          |
+| Rate limit         | Upstash Redis + `@upstash/ratelimit` | —              | Phase 7 for RSVP/checkout (D-09). Auth uses Better Auth's Postgres-backed limiter (D-17).                                                                              |
 | Charts             | Recharts                             | 3.11.3         | Dashboard/admin only, never on the public page.                                                                                                                        |
 | Unit / integration | Vitest                               | 5.1.2          | —                                                                                                                                                                      |
 | E2E / visual       | Playwright                           | 1.66.0         | —                                                                                                                                                                      |
@@ -215,8 +215,10 @@ project wedding/
 | `BETTER_AUTH_SECRET`                                                   | server                       | Phase 2     |
 | `BETTER_AUTH_URL`                                                      | server                       | Phase 2     |
 | `NEXT_PUBLIC_APP_URL`                                                  | public                       | Phase 1     |
+| `DATABASE_POOL_MAX` (optional; `1` for local `prisma dev`)             | server                       | Phase 2     |
+| `EMAIL_TRANSPORT` (`resend` in production, `file` locally)             | server                       | Phase 2     |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                         | server                       | Phase 2     |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                   | server                       | Phase 2     |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                   | server                       | Phase 7     |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | server                       | Phase 4     |
 | `RAZORPAY_KEY_ID`                                                      | server, returned to checkout | Phase 8     |
 | `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`                       | server                       | Phase 8     |

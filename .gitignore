@@ -18,3 +18,4 @@ Thumbs.db
 src/generated/
 *.pem
 npm-debug.log*
+.mail/
