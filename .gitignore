@@ -16,3 +16,5 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 src/generated/
+*.pem
+npm-debug.log*

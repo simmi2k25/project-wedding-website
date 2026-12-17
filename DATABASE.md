@@ -27,30 +27,30 @@ AuditLog (actor → User)        Notification (→ User)
 
 Conventions: `id` is a `cuid2` string; every table has `createdAt`, and mutable tables `updatedAt`. Money is `Int` paise. Times are `timestamptz`; each wedding and event stores an IANA `timezone` (default `Asia/Kolkata`).
 
-| Model | Key fields | Notes |
-|---|---|---|
-| **User** | name, email (unique, lower-cased), emailVerified, role `CUSTOMER\|ADMIN\|SUPER_ADMIN`, deletedAt | Password hash lives where the auth library puts it |
-| **Session / Account / Verification** | per auth adapter | Sessions revocable |
-| **Wedding** | ownerId, title, slug (unique, nullable until chosen), status `DRAFT\|PUBLISHED\|ARCHIVED`, weddingDate, timezone, city, partnerOneName, partnerTwoName, hashtag, musicMediaId?, archivedAt | Slug reserved list: admin, api, login... |
-| **Template** | key (unique, = componentKey), name, category, style, tier `STANDARD\|PREMIUM`, description, isActive, sortOrder, previewImages JSON, currentVersionId | No price (D-02) |
-| **TemplateVersion** | templateId, version (int), definition JSON, changelog, publishedAt | Unique (templateId, version). Immutable once used |
-| **Invitation** | weddingId (unique), templateVersionId, theme JSON, revision (int), publishedSnapshotId?, publishedAt? | Theme = owner overrides only |
-| **InvitationSection** | invitationId, type, schemaVersion, content JSON, sortOrder, isVisible, revision | Unique (invitationId, type) in MVP. **Draft source of truth** (D-05) |
-| **InvitationSnapshot** | invitationId, kind `PUBLISH\|AUTO\|MANUAL`, data JSON (template version, theme, sections, events, media refs), createdAt | Public page reads the published one; also version history |
-| **WeddingEvent** | weddingId, name, kind (MEHENDI, SANGEET, HALDI, WEDDING, RECEPTION, OTHER), startsAt, endsAt, timezone, venueName, address, mapUrl?, lat?, lng?, dressCode?, note?, sortOrder, rsvpEnabled, isAddressPrivate | Relational, not JSON: RSVPs point here |
-| **Guest** | weddingId, name, phoneE164?, email?, groupName?, source `MANUAL\|CSV\|PUBLIC_RSVP`, partySizeMax?, tokenHash (unique)?, notes? | Unique (weddingId, phoneE164) where phone present |
-| **GuestEventInvite** | guestId, eventId | Unique (guestId, eventId) |
-| **Rsvp** | inviteId (unique), response `ATTENDING\|DECLINED`, partySize, message?, respondedAt, ipHash | One per invite; edits overwrite + bump updatedAt. "Pending" = invite without Rsvp |
-| **Media** | weddingId, ownerId, provider, providerAssetId (unique), url, kind `IMAGE\|AUDIO`, width, height, bytes, altText, caption, sortOrder, deletedAt | Binaries never in Postgres |
-| **Package** | code (unique: ESSENTIAL, CLASSIC, SIGNATURE, LUXURY), name, pricePaise, features JSON, isActive, sortOrder | features Zod-validated |
-| **Entitlement** | weddingId, packageId, orderId (unique), startsAt, expiresAt?, revokedAt? | A wedding's effective package = highest active one |
-| **Order** | userId, weddingId, status `PENDING\|PAID\|FAILED\|REFUNDED\|PARTIALLY_REFUNDED\|CANCELLED`, subtotalPaise, discountPaise, totalPaise, currency `INR`, couponId?, idempotencyKey (unique), paidAt? | |
-| **OrderItem** | orderId, packageId?, nameSnapshot, unitPricePaise, quantity | Snapshot survives price changes |
-| **Payment** | orderId, provider, providerOrderId (unique), providerPaymentId (unique, nullable), amountPaise, status, method?, verifiedAt?, raw JSON (redacted) | |
-| **WebhookEvent** | provider, providerEventId (unique), type, payloadHash, status `RECEIVED\|PROCESSED\|FAILED\|IGNORED`, error?, processedAt? | Dedup key |
-| **Coupon** | code (unique, upper-cased), kind `PERCENT\|FLAT`, value, startsAt, endsAt, maxRedemptions, redemptions, perUserLimit, isActive | Redemption counted in the finalise transaction |
-| **Notification** | userId, channel `EMAIL\|IN_APP`, type, title, body, readAt?, deliveryStatus | |
-| **AuditLog** | actorId?, action, targetType, targetId, metadata JSON, ipHash?, createdAt | Append-only |
+| Model                                | Key fields                                                                                                                                                                                                   | Notes                                                                             |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| **User**                             | name, email (unique, lower-cased), emailVerified, role `CUSTOMER\|ADMIN\|SUPER_ADMIN`, deletedAt                                                                                                             | Password hash lives where the auth library puts it                                |
+| **Session / Account / Verification** | per auth adapter                                                                                                                                                                                             | Sessions revocable                                                                |
+| **Wedding**                          | ownerId, title, slug (unique, nullable until chosen), status `DRAFT\|PUBLISHED\|ARCHIVED`, weddingDate, timezone, city, partnerOneName, partnerTwoName, hashtag, musicMediaId?, archivedAt                   | Slug reserved list: admin, api, login...                                          |
+| **Template**                         | key (unique, = componentKey), name, category, style, tier `STANDARD\|PREMIUM`, description, isActive, sortOrder, previewImages JSON, currentVersionId                                                        | No price (D-02)                                                                   |
+| **TemplateVersion**                  | templateId, version (int), definition JSON, changelog, publishedAt                                                                                                                                           | Unique (templateId, version). Immutable once used                                 |
+| **Invitation**                       | weddingId (unique), templateVersionId, theme JSON, revision (int), publishedSnapshotId?, publishedAt?                                                                                                        | Theme = owner overrides only                                                      |
+| **InvitationSection**                | invitationId, type, schemaVersion, content JSON, sortOrder, isVisible, revision                                                                                                                              | Unique (invitationId, type) in MVP. **Draft source of truth** (D-05)              |
+| **InvitationSnapshot**               | invitationId, kind `PUBLISH\|AUTO\|MANUAL`, data JSON (template version, theme, sections, events, media refs), createdAt                                                                                     | Public page reads the published one; also version history                         |
+| **WeddingEvent**                     | weddingId, name, kind (MEHENDI, SANGEET, HALDI, WEDDING, RECEPTION, OTHER), startsAt, endsAt, timezone, venueName, address, mapUrl?, lat?, lng?, dressCode?, note?, sortOrder, rsvpEnabled, isAddressPrivate | Relational, not JSON: RSVPs point here                                            |
+| **Guest**                            | weddingId, name, phoneE164?, email?, groupName?, source `MANUAL\|CSV\|PUBLIC_RSVP`, partySizeMax?, tokenHash (unique)?, notes?                                                                               | Unique (weddingId, phoneE164) where phone present                                 |
+| **GuestEventInvite**                 | guestId, eventId                                                                                                                                                                                             | Unique (guestId, eventId)                                                         |
+| **Rsvp**                             | inviteId (unique), response `ATTENDING\|DECLINED`, partySize, message?, respondedAt, ipHash                                                                                                                  | One per invite; edits overwrite + bump updatedAt. "Pending" = invite without Rsvp |
+| **Media**                            | weddingId, ownerId, provider, providerAssetId (unique), url, kind `IMAGE\|AUDIO`, width, height, bytes, altText, caption, sortOrder, deletedAt                                                               | Binaries never in Postgres                                                        |
+| **Package**                          | code (unique: ESSENTIAL, CLASSIC, SIGNATURE, LUXURY), name, pricePaise, features JSON, isActive, sortOrder                                                                                                   | features Zod-validated                                                            |
+| **Entitlement**                      | weddingId, packageId, orderId (unique), startsAt, expiresAt?, revokedAt?                                                                                                                                     | A wedding's effective package = highest active one                                |
+| **Order**                            | userId, weddingId, status `PENDING\|PAID\|FAILED\|REFUNDED\|PARTIALLY_REFUNDED\|CANCELLED`, subtotalPaise, discountPaise, totalPaise, currency `INR`, couponId?, idempotencyKey (unique), paidAt?            |                                                                                   |
+| **OrderItem**                        | orderId, packageId?, nameSnapshot, unitPricePaise, quantity                                                                                                                                                  | Snapshot survives price changes                                                   |
+| **Payment**                          | orderId, provider, providerOrderId (unique), providerPaymentId (unique, nullable), amountPaise, status, method?, verifiedAt?, raw JSON (redacted)                                                            |                                                                                   |
+| **WebhookEvent**                     | provider, providerEventId (unique), type, payloadHash, status `RECEIVED\|PROCESSED\|FAILED\|IGNORED`, error?, processedAt?                                                                                   | Dedup key                                                                         |
+| **Coupon**                           | code (unique, upper-cased), kind `PERCENT\|FLAT`, value, startsAt, endsAt, maxRedemptions, redemptions, perUserLimit, isActive                                                                               | Redemption counted in the finalise transaction                                    |
+| **Notification**                     | userId, channel `EMAIL\|IN_APP`, type, title, body, readAt?, deliveryStatus                                                                                                                                  |                                                                                   |
+| **AuditLog**                         | actorId?, action, targetType, targetId, metadata JSON, ipHash?, createdAt                                                                                                                                    | Append-only                                                                       |
 
 Deferred: `WeddingCollaborator`, `CustomDomain`, analytics rollups.
 
@@ -69,13 +69,13 @@ Indexes: every foreign key; `Wedding(ownerId, status)`, `Wedding(slug)`, `Weddin
 
 ## 5. Deletion policy
 
-| Record | Rule |
-|---|---|
-| Wedding with no orders | Hard delete (cascades sections, events, guests, media rows; media assets deleted from Cloudinary by a job) |
-| Wedding with orders | Archive only; guest PII can be anonymised on request |
-| User | Soft delete + anonymise; orders and payments kept for financial retention |
-| Order, Payment, WebhookEvent, AuditLog | Never deleted by the app |
-| TemplateVersion in use | Never deleted; templates are retired with `isActive = false` |
+| Record                                 | Rule                                                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Wedding with no orders                 | Hard delete (cascades sections, events, guests, media rows; media assets deleted from Cloudinary by a job) |
+| Wedding with orders                    | Archive only; guest PII can be anonymised on request                                                       |
+| User                                   | Soft delete + anonymise; orders and payments kept for financial retention                                  |
+| Order, Payment, WebhookEvent, AuditLog | Never deleted by the app                                                                                   |
+| TemplateVersion in use                 | Never deleted; templates are retired with `isActive = false`                                               |
 
 ## 6. Transactions
 
