@@ -30,7 +30,7 @@ function layout({
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #e5ded6;border-radius:16px">
         <tr><td style="padding:32px 32px 8px;font-family:Georgia,'Times New Roman',serif;font-size:24px">
-          Vow <span style="color:#8a5553;font-style:italic">&amp;</span> Venue
+          Hitsim <span style="color:#8a5553;font-style:italic">Studio</span>
         </td></tr>
         <tr><td style="padding:8px 32px 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;line-height:1.2">${heading}</td></tr>
         <tr><td style="padding:16px 32px 0;font-size:15px;line-height:1.6">${body}</td></tr>
@@ -42,7 +42,7 @@ function layout({
           <a href="${url}" style="color:#8a5553;word-break:break-all">${url}</a>
         </td></tr>
       </table>
-      <p style="font-size:12px;color:#756d68;margin-top:16px">You received this because someone used this address on Vow &amp; Venue.</p>
+      <p style="font-size:12px;color:#756d68;margin-top:16px">You received this because someone used this address on Hitsim Studio.</p>
     </td></tr>
   </table>
 </body></html>`;
@@ -51,36 +51,36 @@ function layout({
 export function verifyEmailTemplate({ name, url }: { name: string; url: string }): Rendered {
   const first = escapeHtml(name.split(" ")[0] ?? name);
   return {
-    subject: "Confirm your email for Vow & Venue",
+    subject: "Confirm your email for Hitsim Studio",
     html: layout({
       heading: `Welcome, ${first}`,
       body: "Please confirm this is your email address so we can keep your wedding details safe. The link works for one hour.",
       cta: { label: "Confirm my email", url },
     }),
-    text: `Welcome to Vow & Venue.\n\nConfirm your email (link valid for one hour):\n${url}\n\nIf you didn't sign up, you can ignore this email.`,
+    text: `Welcome to Hitsim Studio.\n\nConfirm your email (link valid for one hour):\n${url}\n\nIf you didn't sign up, you can ignore this email.`,
   };
 }
 
 export function resetPasswordTemplate({ url }: { url: string }): Rendered {
   return {
-    subject: "Reset your Vow & Venue password",
+    subject: "Reset your Hitsim Studio password",
     html: layout({
       heading: "Reset your password",
       body: "We received a request to reset your password. The link works for one hour. If you didn't ask for this, you can safely ignore this email; your password won't change.",
       cta: { label: "Choose a new password", url },
     }),
-    text: `Reset your Vow & Venue password (link valid for one hour):\n${url}\n\nIf you didn't ask for this, ignore this email.`,
+    text: `Reset your Hitsim Studio password (link valid for one hour):\n${url}\n\nIf you didn't ask for this, ignore this email.`,
   };
 }
 
 export function passwordChangedTemplate({ url }: { url: string }): Rendered {
   return {
-    subject: "Your Vow & Venue password was changed",
+    subject: "Your Hitsim Studio password was changed",
     html: layout({
       heading: "Your password was changed",
       body: "Your password was just reset and you were signed out everywhere. If this wasn't you, reset it again straight away and contact us.",
       cta: { label: "Sign in", url },
     }),
-    text: `Your Vow & Venue password was just changed and all sessions were signed out.\nIf this wasn't you, reset it again: ${url}`,
+    text: `Your Hitsim Studio password was just changed and all sessions were signed out.\nIf this wasn't you, reset it again: ${url}`,
   };
 }

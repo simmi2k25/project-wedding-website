@@ -10,7 +10,7 @@ export function Wordmark({ className }: { className?: string }) {
         className,
       )}
     >
-      Vow <span className="text-rose-ink italic">&amp;</span> Venue
+      Hitsim <span className="text-rose-ink italic">Studio</span>
     </Link>
   );
 }

@@ -14,7 +14,7 @@ export default function LoginPage() {
         <LoginForm />
       </Suspense>
       <p className="mt-8 text-sm text-charcoal/80">
-        New to Vow &amp; Venue?{" "}
+        New to Hitsim Studio?{" "}
         <Link href="/register" className="text-rose-ink underline underline-offset-4">
           Create an account
         </Link>

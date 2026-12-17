@@ -1,4 +1,4 @@
-# Vow & Venue: roadmap
+# Hitsim Studio: roadmap
 
 Version 0.1 · 17 Dec 2026 · Plan by deliverables, not dates. Rough solo estimate for the MVP: 6–10 focused weeks.
 

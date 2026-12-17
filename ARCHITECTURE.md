@@ -1,4 +1,4 @@
-# Vow & Venue: architecture
+# Hitsim Studio: architecture
 
 Version 0.1 · 17 Dec 2026
 
@@ -216,7 +216,8 @@ project wedding/
 | `BETTER_AUTH_URL`                                                      | server                       | Phase 2     |
 | `NEXT_PUBLIC_APP_URL`                                                  | public                       | Phase 1     |
 | `DATABASE_POOL_MAX` (optional; `1` for local `prisma dev`)             | server                       | Phase 2     |
-| `EMAIL_TRANSPORT` (`resend` in production, `file` locally)             | server                       | Phase 2     |
+| `EMAIL_TRANSPORT` (`resend`, `smtp` or `file`)                         | server                       | Phase 2     |
+| `SMTP_USER`, `SMTP_PASS` (+ optional `SMTP_HOST`, `SMTP_PORT`)         | server                       | Phase 2     |
 | `RESEND_API_KEY`, `EMAIL_FROM`                                         | server                       | Phase 2     |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`                   | server                       | Phase 7     |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | server                       | Phase 4     |

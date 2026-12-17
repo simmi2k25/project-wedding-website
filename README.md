@@ -1,4 +1,4 @@
-# Vow & Venue
+# Hitsim Studio
 
 Premium, mobile-first digital wedding invitations and wedding websites, made for Indian weddings.
 

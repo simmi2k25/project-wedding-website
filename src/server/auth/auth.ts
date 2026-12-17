@@ -20,7 +20,7 @@ const DAY = 24 * HOUR;
  * to auth through src/server/auth/session.ts, never to this object directly.
  */
 export const auth = betterAuth({
-  appName: "Vow & Venue",
+  appName: "Hitsim Studio",
   baseURL: serverEnv.BETTER_AUTH_URL,
   secret: serverEnv.BETTER_AUTH_SECRET,
   trustedOrigins: [serverEnv.BETTER_AUTH_URL],

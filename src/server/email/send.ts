@@ -1,6 +1,7 @@
 import "server-only";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
+import nodemailer, { type Transporter } from "nodemailer";
 import { Resend } from "resend";
 import { serverEnv } from "../env";
 
@@ -14,6 +15,7 @@ export type EmailMessage = {
 };
 
 let resend: Resend | undefined;
+let smtp: Transporter | undefined;
 
 /**
  * Sends one transactional email. Throws on failure so callers (Better Auth)
@@ -22,6 +24,11 @@ let resend: Resend | undefined;
 export async function sendEmail(message: EmailMessage): Promise<void> {
   if (serverEnv.EMAIL_TRANSPORT === "file") {
     await writeToOutbox(message);
+    return;
+  }
+
+  if (serverEnv.EMAIL_TRANSPORT === "smtp") {
+    await sendViaSmtp(message);
     return;
   }
 
@@ -37,6 +44,30 @@ export async function sendEmail(message: EmailMessage): Promise<void> {
   if (error) {
     // Never log the recipient or body: they contain personal data and live tokens.
     throw new Error(`Email "${message.kind}" failed: ${error.name}`);
+  }
+}
+
+/** SMTP transport (Gmail with an app password until there's a domain for Resend). */
+async function sendViaSmtp(message: EmailMessage) {
+  smtp ??= nodemailer.createTransport({
+    host: serverEnv.SMTP_HOST,
+    port: serverEnv.SMTP_PORT,
+    secure: serverEnv.SMTP_PORT === 465,
+    requireTLS: true,
+    auth: { user: serverEnv.SMTP_USER, pass: serverEnv.SMTP_PASS },
+  });
+  try {
+    await smtp.sendMail({
+      from: serverEnv.EMAIL_FROM,
+      to: message.to,
+      subject: message.subject,
+      html: message.html,
+      text: message.text,
+    });
+  } catch (error) {
+    // Same rule as Resend: no recipient, body or credentials in the log.
+    const code = (error as { code?: string }).code ?? "unknown";
+    throw new Error(`Email "${message.kind}" failed: SMTP ${code}`);
   }
 }
 

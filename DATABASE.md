@@ -1,4 +1,4 @@
-# Vow & Venue: database design
+# Hitsim Studio: database design
 
 Version 0.1 · 17 Dec 2026 · PostgreSQL (Neon) via Prisma 7.
 

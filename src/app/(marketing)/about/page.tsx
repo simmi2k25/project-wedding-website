@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/marketing/page-intro";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Why Vow & Venue exists, and what we believe a wedding invitation should be.",
+  description: "Why Hitsim Studio exists, and what we believe a wedding invitation should be.",
 };
 
 const beliefs = [
@@ -37,7 +37,7 @@ export default function AboutPage() {
             couples to become designers in the busiest months of their lives.
           </p>
           <p>
-            Vow &amp; Venue sits in between: a small collection of carefully made designs, a guided
+            Hitsim Studio sits in between: a small collection of carefully made designs, a guided
             editor that knows what an Indian wedding needs, and RSVPs for every function.
           </p>
         </div>

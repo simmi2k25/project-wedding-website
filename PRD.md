@@ -1,10 +1,10 @@
-# Vow & Venue: product requirements
+# Hitsim Studio: product requirements
 
 Version 0.1 · 17 Dec 2026 · Derived from the synopsis plus decisions in [PROJECT.md](PROJECT.md).
 
 ## 1. Product in one paragraph
 
-A couple (or their family) chooses a wedding invitation design, fills in a guided editor (names, families, functions, venues, photos), previews it on phone and desktop, buys a package, publishes a page at `vowandvenue.example/wedding/<slug>` and shares that one link on WhatsApp. Guests open it without an account, see every function, get directions, and RSVP per function. The couple watches responses come in and exports them. The platform owner curates templates and runs orders from an admin console.
+A couple (or their family) chooses a wedding invitation design, fills in a guided editor (names, families, functions, venues, photos), previews it on phone and desktop, buys a package, publishes a page at `hitsimstudio.example/wedding/<slug>` and shares that one link on WhatsApp. Guests open it without an account, see every function, get directions, and RSVP per function. The couple watches responses come in and exports them. The platform owner curates templates and runs orders from an admin console.
 
 **Positioning:** for couples and families who want a beautiful, easy-to-share wedding invitation, without design or coding skills.
 

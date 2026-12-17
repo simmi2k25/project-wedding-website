@@ -1,4 +1,4 @@
-# Vow & Venue: security
+# Hitsim Studio: security
 
 Living document. Updated each phase; Phase 10 does a full review against this list.
 
@@ -48,6 +48,7 @@ The client IP comes from `x-forwarded-for`. On Vercel the platform sets that hea
 
 - `.env*` files are git-ignored; `.env.example` has names only. Server variables are validated at boot (`src/server/env.ts`) and production refuses to start without a Resend key.
 - Emails in development go to `.mail/` (git-ignored) instead of being sent.
+- Gmail sending (D-22) uses an app password, never the account password, on a mailbox used only for Hitsim Studio. Revoking the app password in Google cuts the app off without touching the account.
 - Email HTML escapes every interpolated value (unit tested).
 - Logs never include passwords, tokens or full email addresses.
 

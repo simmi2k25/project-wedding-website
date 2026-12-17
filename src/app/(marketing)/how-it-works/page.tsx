@@ -6,7 +6,7 @@ import { steps } from "@/content/site";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "Choose a design, personalise every function, and share one link. How Vow & Venue wedding invitations work.",
+    "Choose a design, personalise every function, and share one link. How Hitsim Studio wedding invitations work.",
 };
 
 const sections = [

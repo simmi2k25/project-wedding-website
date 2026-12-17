@@ -1,4 +1,4 @@
-# Vow & Venue: project status
+# Hitsim Studio: project status
 
 > Every love story deserves a beautiful invitation.
 
@@ -58,6 +58,8 @@ Status: **Proposed** = awaiting your OK, **Agreed** = locked, **Open** = busines
 | D-18 | **Email transport switch** `EMAIL_TRANSPORT=resend\|file`. Production defaults to Resend and refuses to boot without `RESEND_API_KEY`; local and e2e write JSON files to `.mail/` (git-ignored).                                                                                                                                                                                                                                  | Agreed |
 | D-19 | **Admin rights are granted only from the database** (`npm run user:role -- <email> ADMIN`). The `role` field is server-only (`input: false`), so sign-up can never set it; there is no web route that changes roles until Phase 9 adds an audited one.                                                                                                                                                                            | Agreed |
 | D-20 | **Form inputs border `#948A83`** (3.4:1 on white, meets WCAG 1.4.11 for UI components). Extends D-15.                                                                                                                                                                                                                                                                                                                             | Agreed |
+| D-21 | **Product renamed to Hitsim Studio** (chosen by you, 17 Dec 2026), replacing "Vow & Venue" everywhere users see it: logo (Hitsim _Studio_), site copy, page titles, emails, icon (HS), docs. Internal identifiers stay (`--vv-*` colour tokens, `vv` cookie prefix, local `vowvenue-dev` database, Vercel project slug until the deploy). The synopsis PDF keeps its original file name.                                          | Agreed |
+| D-22 | **Gmail sends email until there's a domain.** New `EMAIL_TRANSPORT=smtp` (nodemailer) with a dedicated Gmail account and an app password; about 500 emails a day, fine for testing and early customers. Switch to Resend (one setting) once a domain is bought, before launch. Website uses the free `*.vercel.app` address meanwhile.                                                                                            | Agreed |
 
 ### Open business decisions (synopsis ch. 12): needed before Phase 8
 
@@ -103,6 +105,6 @@ See [README.md](README.md). `npm run check` runs format check, lint, typecheck a
 - **Local database:** `npx prisma dev --name vowvenue-dev --detach` (port 51217). It's PGlite, which takes one connection at a time, so `.env.local` sets `DATABASE_POOL_MAX=1`. Leave it unset on Neon. An older local server named `vowvenue` (port 51214) holds stale tables and can go: `npx prisma dev rm vowvenue`.
 - **Accounts set up (17 Dec 2026):** Vercel project `vow-and-venue` (team `simmi2k25-4310s-projects`) is linked. Neon (free plan, Singapore `sin1`, Neon Auth off) is added through Vercel Marketplace and connected to the project; the identity migration is applied there. Mumbai isn't offered, so Singapore is the closest region.
 - **Env rule:** Vercel holds the Neon URLs for deployments. `.env.local` keeps `DATABASE_URL` pointed at local `prisma dev`, so tests never write into the production database. Don't run `vercel env pull` into `.env.local` (it overwrites `DATABASE_URL`); pull into `.env.vercel` instead if you need to see them. To migrate Neon, run `prisma migrate deploy` with `DATABASE_URL_UNPOOLED` (direct, not pooled).
-- **Still pending:** Resend. The Marketplace version needs a sending domain you own, which we don't have yet; until then emails go to `.mail/` locally, and production can't boot without `RESEND_API_KEY` (by design). The Vercel deploy also waits on this.
+- **Email:** Resend needs a domain, which we don't have yet, so production will send through Gmail (D-22). Waiting on you: create the Gmail account and its app password, then add `EMAIL_TRANSPORT=smtp`, `SMTP_USER`, `SMTP_PASS` and `EMAIL_FROM` to Vercel.
 - **Deferred:** `/contact` (Phase 11, with the support inbox); Google sign-in (not in the MVP scope); account deletion (Phase 9 with data export).
 - **Gotchas (Phase 2):** session reads must sit inside `<Suspense>` under Cache Components; Vitest aliases `server-only` to a stub; `npm run build` runs `prisma generate` first; Tailwind's `dark:` variant is class-based so a phone in dark mode can't grey out inputs.

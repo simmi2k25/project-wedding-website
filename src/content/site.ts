@@ -5,7 +5,7 @@
  */
 
 export const site = {
-  name: "Vow & Venue",
+  name: "Hitsim Studio",
   promise: "Every love story deserves a beautiful invitation.",
   description:
     "Beautiful, mobile-first wedding invitations and wedding websites for every function, with RSVPs by event. Made for Indian weddings, easy to share on WhatsApp.",

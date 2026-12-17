@@ -7,7 +7,7 @@ import { templateFamilies } from "@/content/site";
 export const metadata: Metadata = {
   title: "Explore designs",
   description:
-    "The first Vow & Venue collection: five wedding invitation designs, from royal haveli to minimal ivory.",
+    "The first Hitsim Studio collection: five wedding invitation designs, from royal haveli to minimal ivory.",
 };
 
 export default function ExplorePage() {

@@ -11,7 +11,7 @@ import { faqs } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about Vow & Venue wedding invitations, RSVPs, privacy and pricing.",
+  description: "Answers about Hitsim Studio wedding invitations, RSVPs, privacy and pricing.",
 };
 
 export default function FaqPage() {

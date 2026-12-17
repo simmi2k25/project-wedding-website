@@ -1,4 +1,4 @@
-/** Original decorative botanicals drawn for Vow & Venue. Decorative only. */
+/** Original decorative botanicals drawn for Hitsim Studio. Decorative only. */
 
 type Props = { className?: string };
 
