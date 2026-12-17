@@ -1,0 +1,10 @@
+# Local-only files never go to Vercel; production settings live in the project's env vars.
+.env*
+!.env.example
+.mail
+.next
+node_modules
+test-results
+playwright-report
+src/generated
+coverage
